@@ -4,38 +4,88 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IPV-Rechner 2027</title>
+  <style>
+    :root{--blau:#004070;--blau400:#0063a9;--blau100:#bed5ff;--blau50:#e2ebff;--grau:#f2f2f2;--text:#1a1a1a}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,"Open Sans",Arial,sans-serif;color:var(--text);background:#fff}
+    .ipv27{max-width:640px;margin:24px auto;border-top:4px solid var(--blau);line-height:1.5}
+    .ipv27-kopf{padding:20px 0 8px}.ipv27-kopf h1{font-size:1.75em;margin:0 0 8px}.ipv27-kopf p{margin:0;opacity:.85}
+    .ipv27-block{border-top:1px solid rgba(128,128,128,.35);padding:18px 0 6px}
+    .ipv27-block h2{font-size:.85em;text-transform:uppercase;letter-spacing:.06em;color:var(--blau);margin:0 0 14px}
+    .ipv27-raster{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px}
+    .ipv27-field{margin-bottom:14px}.ipv27-field label{display:block;font-weight:600;font-size:.95em;margin-bottom:4px}
+    .ipv27-field small{display:block;opacity:.75;font-size:.82em;margin-top:3px}
+    input,select{width:100%;font:inherit;font-size:16px;min-height:46px;padding:10px 12px;border:1px solid #b5b5b5;border-radius:4px;background:#fff;color:var(--text)}
+    input:focus,select:focus{outline:2px solid var(--blau400);outline-offset:1px;border-color:var(--blau400)}
+    .ipv27-hinweis{background:var(--blau50);border-left:3px solid var(--blau);padding:10px 14px;font-size:.85em;margin:4px 0 14px}
+    .ipv27-hidden{display:none!important}
+    .ipv27-knopf{display:block;width:100%;font:inherit;font-weight:700;font-size:16px;min-height:50px;padding:13px;margin:10px 0 0;border:0;border-radius:4px;background:var(--blau);color:#fff;cursor:pointer}
+    .ipv27-knopf:hover,.ipv27-knopf:focus{background:var(--blau400)}
+    .ipv27-resultat{margin-top:20px;padding:18px 20px;border-radius:4px}.ipv27-resultat.ja{background:var(--blau);color:#fff}
+    .ipv27-resultat.vielleicht{color:var(--text);background:var(--blau50);border:2px solid var(--blau400)}
+    .ipv27-resultat.nein{color:var(--text);background:var(--grau);border:1px solid #ccc}
+    .ipv27-resultat .ipv27-gross{font-size:1.6em;font-weight:700;line-height:1.25;margin:0 0 6px}.ipv27-resultat p{margin:0 0 6px}
+    .ipv27-detail{width:100%;border-collapse:collapse;margin-top:12px;font-size:.88em}.ipv27-detail td{padding:4px 0;border-top:1px solid rgba(128,128,128,.35)}
+    .ipv27-detail td:last-child{text-align:right;white-space:nowrap;padding-left:12px}
+    .ipv27-fuss{font-size:.8em;opacity:.8;margin-top:18px;padding-top:12px;border-top:1px solid rgba(128,128,128,.35)}
+    .ipv27-fuss p{margin:0 0 6px}.ipv27 a{color:var(--blau400);font-weight:600}.ipv27-resultat.ja a{color:#fff}
+    @media(max-width:520px){.ipv27{margin:16px;padding:0 12px}.ipv27-raster{grid-template-columns:1fr}.ipv27-raster .ipv27-field{display:block}.ipv27-kopf h1{font-size:1.45em}.ipv27-resultat{padding:16px}.ipv27-resultat .ipv27-gross{font-size:1.4em}}
+  </style>
 </head>
 <body>
-<div class="somedia-html"><div id="ipv27"></div>
+<main class="ipv27">
+  <header class="ipv27-kopf">
+    <h1>Prämienverbilligung 2027</h1>
+    <p>Berechne, wie viel Prämienverbilligung du im Kanton Glarus 2027 etwa erhältst. Du brauchst dafür deine definitive Steuerveranlagung 2025.</p>
+  </header>
+
+  <section class="ipv27-block">
+    <h2>1. Wer lebt im Haushalt?</h2>
+    <div class="ipv27-raster">
+      <div class="ipv27-field"><label for="ipv27-erw">Erwachsene ab 26 Jahren</label><input type="number" id="ipv27-erw" min="0" step="1" inputmode="numeric" value="1"></div>
+      <div class="ipv27-field"><label for="ipv27-jung">Junge Erwachsene (18–25) in Ausbildung</label><input type="number" id="ipv27-jung" min="0" step="1" inputmode="numeric" value="0"></div>
+      <div class="ipv27-field"><label for="ipv27-kind">Kinder unter 18 Jahren</label><input type="number" id="ipv27-kind" min="0" step="1" inputmode="numeric" value="0"></div>
+    </div>
+    <div class="ipv27-hinweis"><strong>Konkubinat:</strong> Lebt ihr seit mehr als fünf Jahren zusammen oder habt ihr ein gemeinsames Kind, gilt ein gemeinsamer Anspruch. Wählt dann die Werte aus beiden Steuerveranlagungen zusammen.<br><strong>Junge Erwachsene:</strong> zählen nur mit, wenn ihr Nettoeinkommen 14'000 Franken nicht übersteigt. Sonst müssen sie einen eigenen Antrag stellen.</div>
+  </section>
+
+  <section class="ipv27-block">
+    <h2>2. Angaben aus der Steuerveranlagung 2025</h2>
+    <div class="ipv27-field"><label for="ipv27-einkuenfte">Total der Einkünfte</label><input type="number" id="ipv27-einkuenfte" min="0" inputmode="numeric" placeholder="0"><small>Ziffer 215</small></div>
+    <div class="ipv27-field"><label for="ipv27-neben">Mit der AHV direkt abgerechnete Nebenerwerbe</label><input type="number" id="ipv27-neben" min="0" inputmode="numeric" placeholder="0"><small>Ziffer 106</small></div>
+    <div class="ipv27-field"><label for="ipv27-vermoegen">Steuerbares Vermögen</label><input type="number" id="ipv27-vermoegen" min="0" inputmode="numeric" placeholder="0"><small>Ziffer 480 – davon werden 10 Prozent angerechnet</small></div>
+    <div class="ipv27-field"><label for="ipv27-alimente">Bezahlte Alimente</label><input type="number" id="ipv27-alimente" min="0" inputmode="numeric" placeholder="0"><small>Ziffern 254 und 255 zusammengezählt</small></div>
+    <div class="ipv27-field"><label for="ipv27-haus">Wohnt ihr im eigenen Haus oder in der eigenen Wohnung?</label><select id="ipv27-haus"><option value="nein">Nein</option><option value="ja">Ja</option></select></div>
+    <div id="ipv27-hausfelder" class="ipv27-hidden">
+      <div class="ipv27-field"><label for="ipv27-unterhalt">Unterhaltskosten für Liegenschaften</label><input type="number" id="ipv27-unterhalt" min="0" inputmode="numeric" placeholder="0"><small>Ziffern 187, 188 und 189 zusammengezählt</small></div>
+      <div class="ipv27-field"><label for="ipv27-mietwert">Eigenmietwert</label><input type="number" id="ipv27-mietwert" min="0" inputmode="numeric" placeholder="0"><small>Ziffern 180 und 192 zusammengezählt</small></div>
+    </div>
+    <button type="button" class="ipv27-knopf" id="ipv27-los">Prämienverbilligung berechnen</button>
+  </section>
+
+  <div id="ipv27-resultat" class="ipv27-resultat ipv27-hidden" aria-live="polite"></div>
+
+  <footer class="ipv27-fuss">
+    <p>Der Antrag für die IPV 2027 muss bis Sonntag, 31. Januar 2027, bei der Kantonalen Steuerverwaltung eingereicht werden – auf Papier oder online über <a href="https://my.gl.ch" target="_blank" rel="noopener">my.gl.ch</a>. Ab 2028 erhalten Berechtigte die IPV in der Regel automatisch.</p>
+    <p><strong>Hinweis:</strong> Der Rechner dient nur der Orientierung und ersetzt keinen Entscheid der Fachstelle IPV. Pro Person wird höchstens die effektiv bezahlte Prämie verbilligt. Grundlage: Richtprämien und Erläuterungen 2027 des Kantons Glarus.</p>
+  </footer>
+</main>
 <script>
-(function () {
-  if (window.__ipv27) return;
-  window.__ipv27 = true;
-  var CSS = 'LmlwdjI3IHsKICAgIC0taXB2LWJsYXU6ICMwMDQwNzA7CiAgICAtLWlwdi1ibGF1LTQwMDogIzAwNjNhOTsKICAgIC0taXB2LWJsYXUtMTAwOiAjYmVkNWZmOwogICAgLS1pcHYtYmxhdS01MDogI2UyZWJmZjsKICAgIC0taXB2LWdyYXU6ICNmMmYyZjI7CiAgICAtLWlwdi10ZXh0OiAjMWExYTFhOwogICAgLS1pcHYtdGV4dC1oZWxsOiAjNTU1OwogICAgZm9udC1mYW1pbHk6IEludGVyLCAiT3BlbiBTYW5zIiwgQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZjsKICAgIGNvbG9yOiBpbmhlcml0OwogICAgbWF4LXdpZHRoOiA2NDBweDsKICAgIG1hcmdpbjogMjRweCBhdXRvOwogICAgYm9yZGVyLXRvcDogNHB4IHNvbGlkIHZhcigtLWlwdi1ibGF1KTsKICAgIGJhY2tncm91bmQ6IHRyYW5zcGFyZW50OwogICAgbGluZS1oZWlnaHQ6IDEuNTsKICB9CiAgLmlwdjI3ICosIC5pcHYyNyAqOjpiZWZvcmUsIC5pcHYyNyAqOjphZnRlciB7IGJveC1zaXppbmc6IGJvcmRlci1ib3g7IH0KICAuaXB2Mjcta29wZiB7IHBhZGRpbmc6IDIwcHggMCA4cHg7IH0KICAuaXB2Mjcta29wZiBoMiB7CiAgICBmb250LWZhbWlseTogSW50ZXIsICJPcGVuIFNhbnMiLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmOwogICAgZm9udC1zaXplOiAxLjc1ZW07CiAgICBmb250LXdlaWdodDogNzAwOwogICAgbGluZS1oZWlnaHQ6IDEuMjsKICAgIG1hcmdpbjogMCAwIDhweDsKICAgIGNvbG9yOiBpbmhlcml0OwogIH0KICAuaXB2Mjcta29wZiBwIHsgbWFyZ2luOiAwOyBjb2xvcjogaW5oZXJpdDsgb3BhY2l0eTogMC44NTsgfQogIC5pcHYyNy1ibG9jayB7IGJvcmRlci10b3A6IDFweCBzb2xpZCByZ2JhKDEyOCwxMjgsMTI4LDAuMzUpOyBwYWRkaW5nOiAxOHB4IDAgNnB4OyB9CiAgLmlwdjI3LWJsb2NrIGgzIHsKICAgIGZvbnQtc2l6ZTogMC44ZW07CiAgICBmb250LXdlaWdodDogNzAwOwogICAgdGV4dC10cmFuc2Zvcm06IHVwcGVyY2FzZTsKICAgIGxldHRlci1zcGFjaW5nOiAwLjA2ZW07CiAgICBjb2xvcjogdmFyKC0taXB2LWJsYXUpOwogICAgbWFyZ2luOiAwIDAgMTRweDsKICB9CiAgLmlwdjI3LWZlbGQgeyBtYXJnaW4tYm90dG9tOiAxNHB4OyB9CiAgLmlwdjI3LWZlbGQgbGFiZWwgeyBkaXNwbGF5OiBibG9jazsgZm9udC13ZWlnaHQ6IDYwMDsgZm9udC1zaXplOiAwLjk1ZW07IG1hcmdpbi1ib3R0b206IDRweDsgfQogIC5pcHYyNy1maWVsZCBzbWFsbCB7IGRpc3BsYXk6IGJsb2NrOyBjb2xvcjogaW5oZXJpdDsgb3BhY2l0eTogMC43NTsgZm9udC1zaXplOiAwLjgyZW07IG1hcmdpbi10b3A6IDNweDsgfQogIC5pcHYyNy1yYXN0ZXIgeyBkaXNwbGF5OiBncmlkOyBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IHJlcGVhdCgzLCAxZnIpOyBnYXA6IDAgMTRweDsgfQogIC5pcHYyNy1yYXN0ZXIgLmlwdjI3LWZlbGQgeyBkaXNwbGF5OiBmbGV4OyBmbGV4LWRpcmVjdGlvbjogY29sdW1uOyBqdXN0aWZ5LWNvbnRlbnQ6IGZsZXgtZW5kOyB9CiAgQG1lZGlhIChtYXgtd2lkdGg6IDUyMHB4KSB7CiAgICAuaXB2MjcgeyBtYXJnaW46IDE2cHggYXV0bzsgfQogICAgLmlwdjI3LXJhc3RlciB7IGdyaWQtdGVtcGxhdGUtc291bHVtbnM6IDEzcjt9CiAgIC4=';
-  var HTML = 'PGRpdiBjbGFzcz0iaXB2Mjcta29wZiI+CjwvZGl2Pg==';
-
-  function decode(b64) {
-    return new TextDecoder('utf-8').decode(Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); }));
-  }
-
-  function mount() {
-    if (!document.getElementById('ipv27-css')) {
-      var st = document.createElement('style');
-      st.id = 'ipv27-css';
-      st.textContent = decode(CSS);
-      document.head.appendChild(st);
-    }
-    var root = document.getElementById('ipv27');
-    if (!root) return;
-    if (root.getAttribute('data-ipv27') === 'ok') return;
-    root.className = 'ipv27';
-    root.innerHTML = decode(HTML);
-    root.setAttribute('data-ipv27', 'ok');
-  }
-
-  mount();
+(function(){
+  var RP={erw:5579,jung:4029,kind:1560};
+  var ANTEIL_KIND=.8,ANTEIL_JUNG=.5,GRENZE=85000;
+  function positiv(x){return Math.sign(x)===1} function klein(x,g){return Math.min(x,g)==x}
+  function zahl(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:Math.max(0,v)}
+  function anzahl(id){var v=parseInt(document.getElementById(id).value,10);return isNaN(v)?0:Math.max(0,v)}
+  function chf(x){var s=String(Math.round(Math.abs(x)));s=s.replace(/\B(?=(\d{3})+(?!\d))/g,"'");return(Math.sign(x)===-1?'–':'')+s}
+  function selbstbehalt(aek){var g=[40000,50000,60000,70000,80000];for(var i=0;i<g.length;i++){if(aek<=g[i])return 9+i}return 14}
+  function berechne(d){var rt=d.erw*RP.erw+d.jung*RP.jung+d.kind*RP.kind;var aek=d.einkuenfte+d.neben+d.vermoegen*.1-d.alimente-d.kind*5000;if(d.haus)aek+=d.unterhalt-d.mietwert;aek=Math.max(0,aek);var satz=selbstbehalt(aek),sb=aek*satz/100,diff=rt-sb,basis=Math.max(0,diff);var mindest=aek<=GRENZE?d.jung*RP.jung*ANTEIL_JUNG+d.kind*RP.kind*ANTEIL_KIND:0;var ipv=Math.max(basis,mindest);return{rt:rt,aek:aek,satz:satz,sb:sb,diff:diff,ipv:ipv,mindest:positiv(mindest-basis)}}
+  function p(text,cls){var el=document.createElement('p');if(cls)el.className=cls;el.textContent=text;return el}
+  function rechnen(){var d={erw:anzahl('ipv27-erw'),jung:anzahl('ipv27-jung'),kind:anzahl('ipv27-kind'),einkuenfte:zahl('ipv27-einkuenfte'),neben:zahl('ipv27-neben'),vermoegen:zahl('ipv27-vermoegen'),alimente:zahl('ipv27-alimente'),haus:document.getElementById('ipv27-haus').value==='ja',unterhalt:zahl('ipv27-unterhalt'),mietwert:zahl('ipv27-mietwert')};var box=document.getElementById('ipv27-resultat');box.classList.remove('ipv27-hidden');if(d.erw+d.jung+d.kind===0){box.className='ipv27-resultat nein';box.innerHTML='';box.appendChild(p('Bitte gib zuerst an, wer im Haushalt lebt.'));return}var r=berechne(d);box.innerHTML='';if(r.ipv>500){box.className='ipv27-resultat ja';box.appendChild(p('Rund '+chf(r.ipv)+' Franken','ipv27-gross'));box.appendChild(p('So viel Prämienverbilligung pro Jahr kannst du 2027 erwarten.'));var q=p('Reiche deinen Antrag bis Sonntag, 31. Januar 2027, ein – zum Beispiel online über ');var a=document.createElement('a');a.href='https://my.gl.ch';a.target='_blank';a.rel='noopener';a.textContent='my.gl.ch';q.appendChild(a);q.appendChild(document.createTextNode('.'));box.appendChild(q)}else if(r.ipv>0||r.diff+500>=0){box.className='ipv27-resultat vielleicht';box.appendChild(p('Knapp','ipv27-gross'));box.appendChild(p(r.ipv>0?'Vielleicht erhältst du rund '+chf(r.ipv)+' Franken Prämienverbilligung.':'Vielleicht erhältst du eine kleine Prämienverbilligung.'))}else{box.className='ipv27-resultat nein';box.appendChild(p('Eher kein Anspruch','ipv27-gross'));box.appendChild(p('Mit diesen Angaben kannst du ziemlich sicher keine Prämienverbilligung erwarten.'))}if(r.mindest)box.appendChild(p('Darin enthalten ist die garantierte Mindestverbilligung für Kinder und junge Erwachsene in Ausbildung.'));var table=document.createElement('table');table.className='ipv27-detail';[['Richtprämien Haushalt',chf(r.rt)+' Fr.'],['Anrechenbares Einkommen',chf(r.aek)+' Fr.'],['Selbstbehalt ('+r.satz+' Prozent)',chf(r.sb)+' Fr.']].forEach(function(row){var tr=document.createElement('tr'),td1=document.createElement('td'),td2=document.createElement('td');td1.textContent=row[0];td2.textContent=row[1];tr.append(td1,td2);table.appendChild(tr)});box.appendChild(table);if(document.activeElement)document.activeElement.blur();box.scrollIntoView({behavior:'smooth',block:'start'})}
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#ipv27-los'))rechnen()});
+  document.addEventListener('change',function(e){if(e.target.id==='ipv27-haus')document.getElementById('ipv27-hausfelder').classList.toggle('ipv27-hidden',e.target.value!=='ja')});
+  document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){var root=e.target.closest('.ipv27');if(root){e.preventDefault();rechnen()}}});
 })();
 </script>
-</div>
 </body>
 </html>
