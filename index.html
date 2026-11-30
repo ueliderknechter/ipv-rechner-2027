@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IPV-Rechner 2027</title>
+</head>
+<body>
+<div class="somedia-html"><div id="ipv27"></div>
+<script>
+(function () {
+  if (window.__ipv27) return;
+  window.__ipv27 = true;
+  var CSS = 'LmlwdjI3IHsKICAgIC0taXB2LWJsYXU6ICMwMDQwNzA7CiAgICAtLWlwdi1ibGF1LTQwMDogIzAwNjNhOTsKICAgIC0taXB2LWJsYXUtMTAwOiAjYmVkNWZmOwogICAgLS1pcHYtYmxhdS01MDogI2UyZWJmZjsKICAgIC0taXB2LWdyYXU6ICNmMmYyZjI7CiAgICAtLWlwdi10ZXh0OiAjMWExYTFhOwogICAgLS1pcHYtdGV4dC1oZWxsOiAjNTU1OwogICAgZm9udC1mYW1pbHk6IEludGVyLCAiT3BlbiBTYW5zIiwgQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZjsKICAgIGNvbG9yOiBpbmhlcml0OwogICAgbWF4LXdpZHRoOiA2NDBweDsKICAgIG1hcmdpbjogMjRweCBhdXRvOwogICAgYm9yZGVyLXRvcDogNHB4IHNvbGlkIHZhcigtLWlwdi1ibGF1KTsKICAgIGJhY2tncm91bmQ6IHRyYW5zcGFyZW50OwogICAgbGluZS1oZWlnaHQ6IDEuNTsKICB9CiAgLmlwdjI3ICosIC5pcHYyNyAqOjpiZWZvcmUsIC5pcHYyNyAqOjphZnRlciB7IGJveC1zaXppbmc6IGJvcmRlci1ib3g7IH0KICAuaXB2Mjcta29wZiB7IHBhZGRpbmc6IDIwcHggMCA4cHg7IH0KICAuaXB2Mjcta29wZiBoMiB7CiAgICBmb250LWZhbWlseTogSW50ZXIsICJPcGVuIFNhbnMiLCBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmOwogICAgZm9udC1zaXplOiAxLjc1ZW07CiAgICBmb250LXdlaWdodDogNzAwOwogICAgbGluZS1oZWlnaHQ6IDEuMjsKICAgIG1hcmdpbjogMCAwIDhweDsKICAgIGNvbG9yOiBpbmhlcml0OwogIH0KICAuaXB2Mjcta29wZiBwIHsgbWFyZ2luOiAwOyBjb2xvcjogaW5oZXJpdDsgb3BhY2l0eTogMC44NTsgfQogIC5pcHYyNy1ibG9jayB7IGJvcmRlci10b3A6IDFweCBzb2xpZCByZ2JhKDEyOCwxMjgsMTI4LDAuMzUpOyBwYWRkaW5nOiAxOHB4IDAgNnB4OyB9CiAgLmlwdjI3LWJsb2NrIGgzIHsKICAgIGZvbnQtc2l6ZTogMC44ZW07CiAgICBmb250LXdlaWdodDogNzAwOwogICAgdGV4dC10cmFuc2Zvcm06IHVwcGVyY2FzZTsKICAgIGxldHRlci1zcGFjaW5nOiAwLjA2ZW07CiAgICBjb2xvcjogdmFyKC0taXB2LWJsYXUpOwogICAgbWFyZ2luOiAwIDAgMTRweDsKICB9CiAgLmlwdjI3LWZlbGQgeyBtYXJnaW4tYm90dG9tOiAxNHB4OyB9CiAgLmlwdjI3LWZlbGQgbGFiZWwgeyBkaXNwbGF5OiBibG9jazsgZm9udC13ZWlnaHQ6IDYwMDsgZm9udC1zaXplOiAwLjk1ZW07IG1hcmdpbi1ib3R0b206IDRweDsgfQogIC5pcHYyNy1maWVsZCBzbWFsbCB7IGRpc3BsYXk6IGJsb2NrOyBjb2xvcjogaW5oZXJpdDsgb3BhY2l0eTogMC43NTsgZm9udC1zaXplOiAwLjgyZW07IG1hcmdpbi10b3A6IDNweDsgfQogIC5pcHYyNy1yYXN0ZXIgeyBkaXNwbGF5OiBncmlkOyBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IHJlcGVhdCgzLCAxZnIpOyBnYXA6IDAgMTRweDsgfQogIC5pcHYyNy1yYXN0ZXIgLmlwdjI3LWZlbGQgeyBkaXNwbGF5OiBmbGV4OyBmbGV4LWRpcmVjdGlvbjogY29sdW1uOyBqdXN0aWZ5LWNvbnRlbnQ6IGZsZXgtZW5kOyB9CiAgQG1lZGlhIChtYXgtd2lkdGg6IDUyMHB4KSB7CiAgICAuaXB2MjcgeyBtYXJnaW46IDE2cHggYXV0bzsgfQogICAgLmlwdjI3LXJhc3RlciB7IGdyaWQtdGVtcGxhdGUtc291bHVtbnM6IDEzcjt9CiAgIC4=';
+  var HTML = 'PGRpdiBjbGFzcz0iaXB2Mjcta29wZiI+CjwvZGl2Pg==';
+
+  function decode(b64) {
+    return new TextDecoder('utf-8').decode(Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); }));
+  }
+
+  function mount() {
+    if (!document.getElementById('ipv27-css')) {
+      var st = document.createElement('style');
+      st.id = 'ipv27-css';
+      st.textContent = decode(CSS);
+      document.head.appendChild(st);
+    }
+    var root = document.getElementById('ipv27');
+    if (!root) return;
+    if (root.getAttribute('data-ipv27') === 'ok') return;
+    root.className = 'ipv27';
+    root.innerHTML = decode(HTML);
+    root.setAttribute('data-ipv27', 'ok');
+  }
+
+  mount();
+})();
+</script>
+</div>
+</body>
+</html>
